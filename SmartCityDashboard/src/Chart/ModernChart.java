@@ -1,0 +1,37 @@
+package Chart;
+
+import ModernCity.CityDataProvider;
+
+import javax.swing.*;
+import java.awt.*;
+
+public class ModernChart extends JPanel implements CityChart {
+    private final CityDataProvider data;
+    private final Timer timer;
+
+    public ModernChart(CityDataProvider data) {
+        this.data = data;
+        this.timer = new Timer(1000, e -> {
+            data.simulateTick();
+            repaint();
+        });
+        this.timer.start();
+    }
+
+    public JPanel create() { return this; }
+
+    public void updateData() {
+        data.simulateTick();
+        repaint();
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        setBackground(Color.WHITE);
+        g.setColor(Color.BLACK);
+        g.drawString("Population: " + data.getPopulation(), 20, 40);
+        g.drawString("Pollution: " + data.getPollution(), 20, 60);
+        g.drawString("Energy Usage: " + data.getEnergyUsage(), 20, 80);
+    }
+}
